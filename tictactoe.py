@@ -1,3 +1,4 @@
+from random import randrange as numero_aleatorio
 
 def display_board(board):
     	# La funcion acepta un parametro el cual contiene el estado actual del tablero
@@ -14,7 +15,22 @@ def display_board(board):
 def enter_move(board):
     	# La funcion acepta el estado actual del tablero y pregunta al usuario acerca de su movimiento,  
     	# verifica la entrada y actualiza el tablero acorde a la decision del usuario.
-	pass	
+	try:
+		eleccion = int(input("Elige tu movimiento: "))
+		if eleccion < 1 or eleccion > 9:
+			print("Posicion fuera del tablero...")
+			enter_move(board)
+		else:
+			if diccionario[str(eleccion)] in make_list_of_free_fields(board):
+				x, y = diccionario[str(eleccion)]
+				board[x][y] = 'O'
+			else:
+				print("Posicion ya usada...")
+				enter_move(board)
+	except ValueError:
+		print("Posicion no valida...")
+		enter_move(board)
+	return board		
 
 def make_list_of_free_fields(board):
 	# La funcion examina el tablero y construye una lista de todos los cuadros vacios. 
@@ -22,7 +38,7 @@ def make_list_of_free_fields(board):
 	lista = []
 	for i in range(len(board)):
 		for j in range(len(board[i])):
-			if board[i][j] != 'X' or board[i][j] != "O":
+			if board[i][j] != 'X' and board[i][j] != 'O':
 				tup = (i, j)
 				lista.append(tup)
 	return lista			
@@ -36,6 +52,18 @@ def draw_move(board):
 	# La funcion dibuja el movimiento de la maquina y actualiza el tablero.
 	pass
 
+diccionario = {
+	"1": (0,0),
+	"2": (0,1),
+	"3": (0,2),
+	"4": (1,0),
+	"5": (1,1),
+	"6": (1,2),
+	"7": (2,0),
+	"8": (2,1),
+	"9": (2,2)
+	}
+
 tablero = [
 	[1, 2, 3],
 	[4, 5, 6], 
@@ -43,8 +71,8 @@ tablero = [
 
 tablero[1][1] = 'X'
 
-
 display_board(tablero)
-lista_libres = make_list_of_free_fields(tablero)
-print(lista_libres)
+enter_move(tablero)
+display_board(tablero)
+
 
