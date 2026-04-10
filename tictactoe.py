@@ -1,4 +1,3 @@
-from random import randrange as numero_aleatorio
 
 def display_board(board):
     	# La funcion acepta un parametro el cual contiene el estado actual del tablero
@@ -15,12 +14,18 @@ def display_board(board):
 def enter_move(board):
     	# La funcion acepta el estado actual del tablero y pregunta al usuario acerca de su movimiento,  
     	# verifica la entrada y actualiza el tablero acorde a la decision del usuario.
-	pass
+	pass	
 
 def make_list_of_free_fields(board):
 	# La funcion examina el tablero y construye una lista de todos los cuadros vacios. 
     	# La lista esta compuesta por tuplas, cada tupla es un par de numeros que indican la fila y columna.
-	pass	
+	lista = []
+	for i in range(len(board)):
+		for j in range(len(board[i])):
+			if board[i][j] != 'X' or board[i][j] != "O":
+				tup = (i, j)
+				lista.append(tup)
+	return lista			
 	
 def victory_for(board, sign):
 	# La funcion analiza el estatus del tablero para verificar si 
@@ -36,7 +41,10 @@ tablero = [
 	[4, 5, 6], 
 	[7, 8, 9]]
 
+tablero[1][1] = 'X'
+
+
 display_board(tablero)
-
-
+lista_libres = make_list_of_free_fields(tablero)
+print(lista_libres)
 
