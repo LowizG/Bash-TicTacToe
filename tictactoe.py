@@ -1,4 +1,4 @@
-from random import randrange as numero_aleatorio
+import random
 
 def display_board(board):
     	# La funcion acepta un parametro el cual contiene el estado actual del tablero
@@ -50,7 +50,16 @@ def victory_for(board, sign):
 
 def draw_move(board):
 	# La funcion dibuja el movimiento de la maquina y actualiza el tablero.
-	pass
+	#print(random.randrange(1, 10))
+	eleccion = random.randrange(1, 10)
+	if diccionario[str(eleccion)] in make_list_of_free_fields(board):
+		x, y = diccionario[str(eleccion)]
+		board[x][y] = 'X'
+		print("Eleccion de la maquina: ", eleccion)
+	else:
+		draw_move(board)
+	return board	
+
 
 diccionario = {
 	"1": (0,0),
@@ -74,5 +83,22 @@ tablero[1][1] = 'X'
 display_board(tablero)
 enter_move(tablero)
 display_board(tablero)
+draw_move(tablero)
+display_board(tablero)
+enter_move(tablero)
+display_board(tablero)
+draw_move(tablero)
+display_board(tablero)
+enter_move(tablero)
+display_board(tablero)
+draw_move(tablero)
+display_board(tablero)
+enter_move(tablero)
+display_board(tablero)
+draw_move(tablero)
+display_board(tablero)
+enter_move(tablero)
+display_board(tablero)
+draw_move(tablero)
 
 
