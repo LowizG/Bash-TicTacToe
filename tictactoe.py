@@ -49,41 +49,37 @@ def make_list_of_free_fields(board):
 				lista.append(tup)
 	return lista			
 	
-def victory_found(board, sign, turnos):
+def victory_found(board, turnos):
 	# La funcion analiza el estatus del tablero para verificar si 
 	# el jugador que utiliza las 'O's o las 'X's ha ganado el juego.
 	for i in range(len(board)):
 		if board[i][0] == 'X' and board[i][1] == 'X' and board[i][2] == 'X' or board[0][i] == 'X' and board[1][i] == 'X' and board[2][i] == 'X':
 			print("VICTORIA DE LA MAQUINA")
-			sign = True
+			return True
 		elif board[i][0] == 'O' and board[i][1] == 'O' and board[i][2] == 'O' or board[0][i] == 'O' and board[1][i] == 'O' and board[2][i] == 'O':
 			print("VICTORIA DEL USUARIO")
-			sign = True
+			return True
 	if board[0][0] == 'X' and board[1][1] == 'X' and board[2][2] == 'X' or board[2][0] == 'X' and board[1][1] == 'X' and board[0][2] == 'X':
 		print("VICTORIA DE LA MAQUINA")
-		sign = True
+		return True
 	elif board[0][0] == 'O' and board[1][1] == 'O' and board[2][2] == 'O' or board[2][0] == 'O' and board[1][1] == 'O' and board[0][2] == 'O':
 		print("VICTORIA DEL USUARIO")
-		sign = True
+		return True
 	elif turnos > 8:
 		print("EMPATE")
-		sign = True
-	return sign
+		return True
+	return False
 
 def draw_move(board):
 	# La funcion dibuja el movimiento de la maquina y actualiza el tablero.
-	#print(random.randrange(1, 10))
-	eleccion = random.randrange(1, 10)
-	if diccionario[str(eleccion)] in make_list_of_free_fields(board):
-		x, y = diccionario[str(eleccion)]
-		board[x][y] = 'X'
-		limpiar()
-		display_board(board)
-		print("Eleccion de la maquina: ", eleccion)
-		time.sleep(1)
-		
-	else:
-		draw_move(board)
+	libres = make_list_of_free_fields(board)
+	x, y = random.choice(libres)
+	board[x][y] = 'X'
+	eleccion = diccionario_inverso[(x, y)]
+	limpiar()
+	display_board(board)
+	print("Eleccion de la maquina: ", eleccion)
+	time.sleep(0.3)
 	return board	
 
 
@@ -98,6 +94,7 @@ diccionario = {
 	"8": (2,1),
 	"9": (2,2)
 	}
+diccionario_inverso = {v: k for k, v in diccionario.items()}
 
 tablero = [
 	[1, 2, 3],
@@ -110,11 +107,11 @@ display_board(tablero)
 turnos = 1
 
 while terminado == False:
-	terminado = victory_found(tablero, terminado, turnos)
+	terminado = victory_found(tablero, turnos)
 	if terminado != True:
 		enter_move(tablero)
 		turnos += 1
-		terminado = victory_found(tablero, terminado, turnos)
+		terminado = victory_found(tablero, turnos)
 	if terminado != True:
 		draw_move(tablero)
 		turnos += 1
