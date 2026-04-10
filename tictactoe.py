@@ -24,6 +24,7 @@ def enter_move(board):
 			if diccionario[str(eleccion)] in make_list_of_free_fields(board):
 				x, y = diccionario[str(eleccion)]
 				board[x][y] = 'O'
+				display_board(board)
 			else:
 				print("Posicion ya usada...")
 				enter_move(board)
@@ -46,24 +47,20 @@ def make_list_of_free_fields(board):
 def victory_found(board, sign):
 	# La funcion analiza el estatus del tablero para verificar si 
 	# el jugador que utiliza las 'O's o las 'X's ha ganado el juego.
-	if board[0][0] == 'X' and board[1][1] == 'X' and board[2][2] == 'X':
+	for i in range(len(board)):
+		if board[i][0] == 'X' and board[i][1] == 'X' and board[i][2] == 'X' or board[0][i] == 'X' and board[1][i] == 'X' and board[2][i] == 'X':
+			print("VICTORIA DE LA MAQUINA")
+			sign = True
+		elif board[i][0] == 'O' and board[i][1] == 'O' and board[i][2] == 'O' or board[0][i] == 'O' and board[1][i] == 'O' and board[2][i] == 'O':
+			print("VICTORIA DEL USUARIO")
+			sign = True
+	if board[0][0] == 'X' and board[1][1] == 'X' and board[2][2] == 'X' or board[2][0] == 'X' and board[1][1] == 'X' and board[0][2] == 'X':
 		print("VICTORIA DE LA MAQUINA")
-	elif board[2][0] == 'X' and board[1][1] == 'X' and board[0][2] == 'X':
-		print("VICTORIA DE LA MAQUINA")
-	elif board[0][0] == 'O' and board[1][1] == 'O' and board[2][2] == 'O':
+		sign = True
+	elif board[0][0] == 'O' and board[1][1] == 'O' and board[2][2] == 'O' or board[2][0] == 'O' and board[1][1] == 'O' and board[0][2] == 'O':
 		print("VICTORIA DEL USUARIO")
-	elif board[2][0] == 'O' and board[1][1] == 'O' and board[0][2] == 'O':
-		print("VICTORIA DEL USUARIO")
-	else:
-		for i in range(len(board)):
-			if board[i][0] == 'X' and board[i][1] == 'X' and board[i][2] == 'X':
-				print("VICTORIA DE LA MAQUINA")
-			elif board[i][0] == 'O' and board[i][1] == 'O' and board[i][2] == 'O':
-				print("VICTORIA DEL USUARIO")
-			elif board[0][i] == 'O' and board[1][i] == 'O' and board[2][i] == 'O':
-				print("VICTORIA DEL USUARIO")
-			elif board[0][i] == 'X' and board[1][i] == 'X' and board[2][i] == 'X':
-				print("VICTORIA DE LA MAQUINA")
+		sign = True
+	return sign
 
 def draw_move(board):
 	# La funcion dibuja el movimiento de la maquina y actualiza el tablero.
@@ -73,6 +70,7 @@ def draw_move(board):
 		x, y = diccionario[str(eleccion)]
 		board[x][y] = 'X'
 		print("Eleccion de la maquina: ", eleccion)
+		display_board(board)
 	else:
 		draw_move(board)
 	return board	
@@ -95,17 +93,17 @@ tablero = [
 	[4, 5, 6], 
 	[7, 8, 9]]
 
-tablero[2][0] = 'O'
-tablero[1][1] = 'O'
-tablero[0][2] = 'O'
-
+tablero[1][1] = 'X'
+terminado = False
 display_board(tablero)
-victory_found(tablero, diccionario)
 
-#display_board(tablero)
-#enter_move(tablero)
-#display_board(tablero)
-#draw_move(tablero)
+while terminado == False:
+	terminado = victory_found(tablero, terminado)
+	if terminado != True:
+		enter_move(tablero)
+		terminado = victory_found(tablero, terminado)
+	if terminado != True:
+		draw_move(tablero)
 
 
 
