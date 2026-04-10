@@ -1,4 +1,9 @@
-import random
+import random  
+import os
+import time
+
+def limpiar():
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def display_board(board):
     	# La funcion acepta un parametro el cual contiene el estado actual del tablero
@@ -24,7 +29,9 @@ def enter_move(board):
 			if diccionario[str(eleccion)] in make_list_of_free_fields(board):
 				x, y = diccionario[str(eleccion)]
 				board[x][y] = 'O'
+				limpiar()
 				display_board(board)
+				#time.sleep(2)
 			else:
 				print("Posicion ya usada...")
 				enter_move(board)
@@ -72,8 +79,11 @@ def draw_move(board):
 	if diccionario[str(eleccion)] in make_list_of_free_fields(board):
 		x, y = diccionario[str(eleccion)]
 		board[x][y] = 'X'
-		print("Eleccion de la maquina: ", eleccion)
+		limpiar()
 		display_board(board)
+		print("Eleccion de la maquina: ", eleccion)
+		time.sleep(1)
+		
 	else:
 		draw_move(board)
 	return board	
