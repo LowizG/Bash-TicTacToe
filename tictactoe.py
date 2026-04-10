@@ -20,25 +20,23 @@ def display_board(board):
 def enter_move(board):
     	# La funcion acepta el estado actual del tablero y pregunta al usuario acerca de su movimiento,  
     	# verifica la entrada y actualiza el tablero acorde a la decision del usuario.
-	try:
-		eleccion = int(input("Elige tu movimiento: "))
-		if eleccion < 1 or eleccion > 9:
-			print("Posicion fuera del tablero...")
-			enter_move(board)
-		else:
+	while True:
+		try:
+			eleccion = int(input("Elige tu movimiento: "))
+			if eleccion < 1 or eleccion > 9:
+				print("Posicion fuera del tablero...")
+				continue
 			if diccionario[str(eleccion)] in make_list_of_free_fields(board):
 				x, y = diccionario[str(eleccion)]
 				board[x][y] = 'O'
 				limpiar()
 				display_board(board)
-				#time.sleep(2)
+				return board
 			else:
 				print("Posicion ya usada...")
-				enter_move(board)
-	except ValueError:
-		print("Posicion no valida...")
-		enter_move(board)
-	return board		
+		except ValueError:
+			print("Posicion no valida...")
+			enter_move(board)	
 
 def make_list_of_free_fields(board):
 	# La funcion examina el tablero y construye una lista de todos los cuadros vacios. 
