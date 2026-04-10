@@ -43,10 +43,27 @@ def make_list_of_free_fields(board):
 				lista.append(tup)
 	return lista			
 	
-def victory_for(board, sign):
+def victory_found(board, sign):
 	# La funcion analiza el estatus del tablero para verificar si 
 	# el jugador que utiliza las 'O's o las 'X's ha ganado el juego.
-	pass
+	if board[0][0] == 'X' and board[1][1] == 'X' and board[2][2] == 'X':
+		print("VICTORIA DE LA MAQUINA")
+	elif board[2][0] == 'X' and board[1][1] == 'X' and board[0][2] == 'X':
+		print("VICTORIA DE LA MAQUINA")
+	elif board[0][0] == 'O' and board[1][1] == 'O' and board[2][2] == 'O':
+		print("VICTORIA DEL USUARIO")
+	elif board[2][0] == 'O' and board[1][1] == 'O' and board[0][2] == 'O':
+		print("VICTORIA DEL USUARIO")
+	else:
+		for i in range(len(board)):
+			if board[i][0] == 'X' and board[i][1] == 'X' and board[i][2] == 'X':
+				print("VICTORIA DE LA MAQUINA")
+			elif board[i][0] == 'O' and board[i][1] == 'O' and board[i][2] == 'O':
+				print("VICTORIA DEL USUARIO")
+			elif board[0][i] == 'O' and board[1][i] == 'O' and board[2][i] == 'O':
+				print("VICTORIA DEL USUARIO")
+			elif board[0][i] == 'X' and board[1][i] == 'X' and board[2][i] == 'X':
+				print("VICTORIA DE LA MAQUINA")
 
 def draw_move(board):
 	# La funcion dibuja el movimiento de la maquina y actualiza el tablero.
@@ -78,27 +95,17 @@ tablero = [
 	[4, 5, 6], 
 	[7, 8, 9]]
 
-tablero[1][1] = 'X'
+tablero[2][0] = 'O'
+tablero[1][1] = 'O'
+tablero[0][2] = 'O'
 
 display_board(tablero)
-enter_move(tablero)
-display_board(tablero)
-draw_move(tablero)
-display_board(tablero)
-enter_move(tablero)
-display_board(tablero)
-draw_move(tablero)
-display_board(tablero)
-enter_move(tablero)
-display_board(tablero)
-draw_move(tablero)
-display_board(tablero)
-enter_move(tablero)
-display_board(tablero)
-draw_move(tablero)
-display_board(tablero)
-enter_move(tablero)
-display_board(tablero)
-draw_move(tablero)
+victory_found(tablero, diccionario)
+
+#display_board(tablero)
+#enter_move(tablero)
+#display_board(tablero)
+#draw_move(tablero)
+
 
 
