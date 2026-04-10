@@ -44,7 +44,7 @@ def make_list_of_free_fields(board):
 				lista.append(tup)
 	return lista			
 	
-def victory_found(board, sign):
+def victory_found(board, sign, turnos):
 	# La funcion analiza el estatus del tablero para verificar si 
 	# el jugador que utiliza las 'O's o las 'X's ha ganado el juego.
 	for i in range(len(board)):
@@ -59,6 +59,9 @@ def victory_found(board, sign):
 		sign = True
 	elif board[0][0] == 'O' and board[1][1] == 'O' and board[2][2] == 'O' or board[2][0] == 'O' and board[1][1] == 'O' and board[0][2] == 'O':
 		print("VICTORIA DEL USUARIO")
+		sign = True
+	elif turnos > 8:
+		print("EMPATE")
 		sign = True
 	return sign
 
@@ -96,14 +99,17 @@ tablero = [
 tablero[1][1] = 'X'
 terminado = False
 display_board(tablero)
+turnos = 1
 
 while terminado == False:
-	terminado = victory_found(tablero, terminado)
+	terminado = victory_found(tablero, terminado, turnos)
 	if terminado != True:
 		enter_move(tablero)
-		terminado = victory_found(tablero, terminado)
+		turnos += 1
+		terminado = victory_found(tablero, terminado, turnos)
 	if terminado != True:
 		draw_move(tablero)
+		turnos += 1
 
 
 
